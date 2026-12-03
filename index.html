@@ -7,7 +7,7 @@
 :root{
   --bg:#f3f5f2; --paper:#ffffff; --ink:#1d2a33; --muted:#5d6b72; --line:#b9c4c6; --room:#eef1ef; --hall:#dfe8e3;
   --accent:#1f6b4f; --accent-soft:#d5ebe1; --route:#c2361f; --return:#2f6fb0; --vol:#9a6400; --hold:#6b4e9b; --pack:#3a3a3a;
-  --stop:#d42a1f; --go:#1f8a4c; --food:#e8a33d; --j-delivery:#2e9e4f; --j-checkin:#1aa3a8; --lan-delivery:#2f9e4f; --lan-checkin:#1fa9b8;
+  --stop:#d42a1f; --go:#1f8a4c; --food:#e8a33d; --j-packing:#3a3a3a; --j-delivery:#2e9e4f; --j-checkin:#1aa3a8; --lan-delivery:#2f9e4f; --lan-checkin:#1fa9b8;
   --t-purple:#8e44ad; --t-pink:#f7a8e6; --t-blue:#6fa8dc; --t-yellow:#f2d200; --t-red:#d42a1f;
   --f-display:"Bricolage Grotesque",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
 }
@@ -163,8 +163,9 @@ button.chip.flow.overall{font-weight:600}
 @media (max-width:640px){.brand{height:52px}}
 
 /* ===== Opening tile ===== */
+html,body{overflow-x:hidden;max-width:100%}
 .landing{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}
-.lg-card{width:min(860px,100%);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,40px);box-shadow:0 10px 30px rgba(0,0,0,.06);text-align:center}
+.lg-card{box-sizing:border-box;width:min(860px,100%);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,40px);box-shadow:0 10px 30px rgba(0,0,0,.06);text-align:center}
 .lg-logo{width:min(420px,80%);height:auto;background:#fff;border-radius:10px;padding:8px 14px}
 .lg-eb{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:14px 0 6px}
 .landing h1{margin-top:16px!important;font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3.6vw,36px);line-height:1.1;margin:0;text-wrap:balance}
@@ -259,9 +260,19 @@ body.mv-open{overflow:hidden}
  .mv-carry{display:none}
  .mv-card{padding:18px 16px 70px;gap:10px}
  .theater .path{stroke-width:7}
- .mv-rot{position:absolute;left:50%;top:84px;transform:translateX(-50%);font-size:12.5px;background:rgba(8,12,14,.78);color:#fff;padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
 }
-@media (orientation:landscape),(min-width:641px){.mv-rot{display:none}}
+.mv-rot{display:none}
+@media (max-width:640px) and (orientation:portrait){.theater{grid-template-rows:auto minmax(0,1fr) auto auto}.mv-rot{display:block;text-align:center;font-size:12.5px;color:#9fb0ad;padding-top:6px}}
+@media (max-height:500px) and (orientation:landscape){
+ .theater{padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px))}
+ .mv-top{padding:0 0 4px}.mv-top img{height:24px}.mv-job{font-size:14px}
+ .mv-ib{min-width:34px;height:34px;font-size:13px}.mv-ib.txt{padding:0 12px}
+ .mv-ctrl{padding-top:4px}
+ .mv-cap{font-size:14px;padding:5px 12px;bottom:6px;max-width:80%}
+ .mv-chapter{top:6px;left:6px}.mv-chapter .p{font-size:10px;padding:2px 7px}.mv-chapter .s{font-size:14px;padding:3px 8px}
+ .mv-carry{width:110px;top:6px;right:6px}
+ .mv-card{padding:8px 16px 44px;gap:6px}.mv-card .logo{width:min(440px,52%)}.mv-card .small{width:150px}.mv-card h2{font-size:24px}.mv-card .lead{font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){.mv-card .zoom,.mv-card .fade{animation:none}}
 </style>
 
@@ -420,7 +431,7 @@ const octT=el("text",{x:898,y:515,fill:"#fff","font-family":"var(--f-mono)","fon
 el("rect",{x:920,y:200,width:98,height:86,fill:"var(--muted)",opacity:.14,stroke:"var(--muted)","stroke-dasharray":"4 3","stroke-width":1},fx);
 txt("STAGING",969,246,"lbl","middle",{"font-size":10,"font-weight":"600",opacity:.8});
 el("rect",{x:920,y:290,width:48,height:12,rx:2,fill:"var(--t-red)"},fx);
-el("rect",{x:970,y:290,width:48,height:12,rx:2,fill:"var(--pack)"},fx);
+el("rect",{x:970,y:290,width:48,height:12,rx:2,fill:"#3a3a3a",stroke:"var(--ink)","stroke-width":.6},fx);
 // fun & activities: large square in the middle of the cafeteria
 el("rect",{x:1120,y:600,width:96,height:92,rx:4,fill:"#2e9c8f",opacity:.16},fx);
 el("rect",{x:1120,y:600,width:96,height:92,rx:4,fill:"none",stroke:"#2e9c8f","stroke-width":1.5},fx);
@@ -565,7 +576,7 @@ const JOBS={
     ["fg","Walk back up the corridor's far wall",""]]}],
   secs:[{"h": "Receiving Gifts", "i": ["Gifts delivered to Fairy Godmother need to be checked in through the Packing Elf view of the app.", "Gifts may only go behind the table after they are checked in to confirm they were delivered to the correct location."]}, {"h": "Fulfilling Wishes", "i": ["Scan the gift barcode when are ready to work on it, then use the app to see the items and sizes needed.", "Once the gift is complete, select Complete in the app and deliver it to the colored table shown."]}]},
 
- packing:{name:"Packing",dot:"--pack",where:"Top of the corridor, beside Fairy Godmother. Staging behind the tables.",scan:"Packing Elf view",
+ packing:{name:"Packing",dot:"--j-packing",where:"Top of the corridor, beside Fairy Godmother. Staging behind the tables.",scan:"Packing Elf view",
   flows:[
    {name:"Receive damaged gifts",blurb:"From Wish Delivery (caught at Check-In), the Gym team (damaged at the tables) and Fairy Godmother.",paths:["tableToPack","fgToPack"],steps:[
     ["checkin","Wish Delivery brings gifts flagged at Check-In",""],
@@ -695,7 +706,7 @@ const VB={wing:"60 78 1460 672",lobby:"860 236 650 514"};
 /* phones: map fits the area in use instead of scrolling sideways */
 const MOB=matchMedia("(max-width: 640px)");
 let MOVIE=false;
-function fitView(keys,pts=[]){
+function fitView(keys,pts=[],opt={}){
   if(!MOB.matches&&!MOVIE)return;
   let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
   const add=(x,y)=>{x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x);y2=Math.max(y2,y)};
@@ -703,7 +714,11 @@ function fitView(keys,pts=[]){
   pts.forEach(p=>p&&add(p[0],p[1]));
   if(x1>x2){setVB(VB.lobby);return}
   if(MOVIE)y2+=50;   /* room for the caption bar */
-  const pad=MOVIE?90:60,cx=(x1+x2)/2,cy=(y1+y2)/2,w=Math.max(MOVIE&&!MOB.matches?560:380,x2-x1+pad*2),h=Math.max(MOVIE&&!MOB.matches?400:340,y2-y1+pad*2);
+  let pad=MOVIE?90:60,cx=(x1+x2)/2,cy=(y1+y2)/2,w=Math.max(MOVIE&&!MOB.matches?560:380,x2-x1+pad*2),h=Math.max(MOVIE&&!MOB.matches?400:340,y2-y1+pad*2);
+  /* tall phone screens: zoom in around the spot being talked about instead of shrinking the whole route */
+  if(MOVIE&&!opt.keep){const box=$("mvMap"),ar=box.clientWidth/Math.max(1,box.clientHeight);
+    if(ar<0.85){const f=pts.find(Boolean),w2=Math.min(w,Math.max(360,w*0.6));
+      if(f&&w2<w)cx=Math.min(cx+(w-w2)/2,Math.max(cx-(w-w2)/2,f[0]));w=w2}}
   setVB(`${cx-w/2} ${cy-h/2} ${w} ${h}`);
 }
 MOB.addEventListener("change",()=>{if(!MOB.matches)$("map").setAttribute("viewBox",VB.wing);render()});
@@ -950,11 +965,12 @@ TH.innerHTML=`<div class="mv-top"><img alt="Operation Elf"><div class="mv-job" i
  <button class="mv-ib txt" id="mvClose"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16v2H4zm0 6h16v2H4zm0 6h16v2H4z"/></svg>Main menu</button></div>
  <div class="mv-screen"><div class="mv-map" id="mvMap"></div><div class="mv-chapter" id="mvChapter"></div>
  <img class="mv-carry" id="mvCarry" alt="Carry gift bags from the bottom" hidden>
- <div class="mv-rot" id="mvRot">Turn your phone sideways for a bigger map</div><div class="mv-cap" id="mvCap" aria-live="polite"></div><div class="mv-card" id="mvCard" hidden></div>
+ <div class="mv-cap" id="mvCap" aria-live="polite"></div><div class="mv-card" id="mvCard" hidden></div>
  <div class="mv-paused" id="mvPaused" hidden><span>Paused</span></div></div>
  <div class="mv-ctrl"><button class="mv-ib txt" id="mvSkip" hidden>Skip intro<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button class="mv-ib txt" id="mvBack" title="Rewind"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 6V2L5 7l6 5V8a5 5 0 1 1-5 5H4a7 7 0 1 0 7-7z"/></svg>Rewind</button>
  <button class="mv-ib big" id="mvPlay" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
- <div class="mv-prog"><span id="mvProg"></span></div></div>`;
+ <div class="mv-prog"><span id="mvProg"></span></div></div>
+ <div class="mv-rot" id="mvRot">Tip: turn your phone sideways for a bigger map</div>`;
 document.body.appendChild(TH);
 TH.querySelector(".mv-top img").src=LOGO;$("mvCarry").src=CARRY_IMG;
 
@@ -1335,7 +1351,7 @@ async function scene(s,id){
   const top=s.k==="part"?`Part ${s.n}`:s.k==="station"?"Your station":s.k==="loadnote"?"End of the day":s.job==="arrival"?"Welcome":PART?`Part ${PART}`:"";
   chapter(top,s.t);$("mvCarry").hidden=!s.carry;
   const draw=s.draw||[];
-  if(s.k==="part")setVB(MOB.matches?VB.lobby:VB.wing);else fitView(draw.length?draw:[...ON],[...(s.at?[HL[s.at]]:[]),...(s.key==="delivery"&&TZOOM.has(s.bi)?[[PARK-20,744],[PARK+200,744]]:[]),...(s.look?[[920,515]]:[])]);
+  if(s.k==="part")setVB(MOB.matches?VB.lobby:VB.wing);else fitView(draw.length?draw:[...ON],[...(s.at?[HL[s.at]]:[]),...(s.key==="delivery"&&TZOOM.has(s.bi)?[[PARK-20,744],[PARK+200,744]]:[]),...(s.look?[[920,515]]:[])],{keep:!!s.look});
   if(s.at&&s.k!=="part")ring(s.at);
   const B=AL[s.key].blocks[s.bi],blockMs=(B.e-B.s)*1000;
   const cues=(s.flips||[]).map(([ci,fr,state,drain])=>{const c=B.caps,t0=c[ci][0],t1=ci+1<c.length?c[ci+1][0]:B.e;return {t:t0+fr*(t1-t0),state,drain,done:false}});
